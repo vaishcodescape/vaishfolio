@@ -134,8 +134,8 @@ export const TECH_STACK: TechStackCategory[] = [
     technologies: ['PostgreSQL', 'MongoDB', 'Redis', 'Pinecone'],
   },
   {
-    category: 'Data & Streaming',
-    technologies: ['Apache Spark', 'Apache Kafka'],
+    category: 'Big Data',
+    technologies: ['Apache Spark', 'Apache Kafka', 'DynamoDB', 'RocksDB'],
   },
   {
     category: 'DevOps & Cloud',

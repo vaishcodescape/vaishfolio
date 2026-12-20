@@ -51,14 +51,6 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     id: 'work1',
   },
   {
-    company: 'Google Developer Group (GDG) On Campus, DAU',
-    title: 'Team Lead',
-    start: 'Jul 2025',
-    end: 'Present',
-    link: 'https://gdg.community.dev',
-    id: 'work2',
-  },
-  {
     company: 'Superr.AI',
     title: 'Product Engineer Intern',
     start: 'Apr 2025',
@@ -77,6 +69,13 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
 ]
 
 export const ACHIEVEMENTS_AND_LEADERSHIP: Achievement[] = [
+  {
+    title: 'Team Lead at GDG On Campus, DAU',
+    description:
+      'Led workshops and technical sessions for 100+ students at GDG On Campus, DAU',
+    date: '2025 — Present',
+    uid: 'achievement-1',
+  },
   {
     title: 'IIM Ahmedabad IMRC 2025 Conference Presentation',
     description:
@@ -121,7 +120,7 @@ export const TECH_STACK: TechStackCategory[] = [
     category: 'Libraries and Frameworks',
     technologies: [
       'LangGraph',
-      'DeepAgents',
+      'Deep Agents',
       'FastAPI',
       'Spring Boot',
       'React.js',
@@ -132,23 +131,28 @@ export const TECH_STACK: TechStackCategory[] = [
   },
   {
     category: 'Databases',
-    technologies: ['PostgreSQL', 'NoSQL', 'Apache Spark', 'Apache Kafka', 'Vector Databases'],
+    technologies: ['PostgreSQL', 'MongoDB', 'Redis', 'Pinecone'],
+  },
+  {
+    category: 'Data & Streaming',
+    technologies: ['Apache Spark', 'Apache Kafka'],
   },
   {
     category: 'DevOps & Cloud',
     technologies: [
       'AWS',
+      'Vercel',
       'Docker',
       'Kubernetes',
       'Nginx',
       'GitHub Actions',
-      'Grafana',
       'Prometheus',
-      'Vercel',
-      'Git',
-      'GitHub',
-      'GitLab',
+      'Grafana',
     ],
+  },
+  {
+    category: 'Version Control',
+    technologies: ['Git', 'GitHub', 'GitLab'],
   },
 ]
 

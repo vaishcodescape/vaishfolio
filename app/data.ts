@@ -51,14 +51,6 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     id: 'work1',
   },
   {
-    company: 'Google Developer Group (GDG) On Campus, DAU',
-    title: 'Team Lead',
-    start: 'Jul 2025',
-    end: 'Present',
-    link: 'https://gdg.community.dev',
-    id: 'work2',
-  },
-  {
     company: 'Superr.AI',
     title: 'Product Engineer Intern',
     start: 'Apr 2025',
@@ -77,6 +69,13 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
 ]
 
 export const ACHIEVEMENTS_AND_LEADERSHIP: Achievement[] = [
+  {
+    title: 'Team Lead at GDG On Campus, DAU',
+    description:
+      'Led workshops and technical sessions for 100+ students at GDG On Campus, DAU',
+    date: '2025 — Present',
+    uid: 'achievement-1',
+  },
   {
     title: 'IIM Ahmedabad IMRC 2025 Conference Presentation',
     description:

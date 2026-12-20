@@ -121,7 +121,7 @@ export const TECH_STACK: TechStackCategory[] = [
     category: 'Libraries and Frameworks',
     technologies: [
       'LangGraph',
-      'DeepAgents',
+      'Deep Agents',
       'FastAPI',
       'Spring Boot',
       'React.js',
@@ -132,23 +132,28 @@ export const TECH_STACK: TechStackCategory[] = [
   },
   {
     category: 'Databases',
-    technologies: ['PostgreSQL', 'NoSQL', 'Apache Spark', 'Apache Kafka', 'Vector Databases'],
+    technologies: ['PostgreSQL', 'MongoDB', 'Redis', 'Pinecone'],
+  },
+  {
+    category: 'Data & Streaming',
+    technologies: ['Apache Spark', 'Apache Kafka'],
   },
   {
     category: 'DevOps & Cloud',
     technologies: [
       'AWS',
+      'Vercel',
       'Docker',
       'Kubernetes',
       'Nginx',
       'GitHub Actions',
-      'Grafana',
       'Prometheus',
-      'Vercel',
-      'Git',
-      'GitHub',
-      'GitLab',
+      'Grafana',
     ],
+  },
+  {
+    category: 'Version Control',
+    technologies: ['Git', 'GitHub', 'GitLab'],
   },
 ]
 

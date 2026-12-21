@@ -76,6 +76,7 @@
   },
   "name": "portfolio-vaishcodescape",
   "overrides": {
+    "brace-expansion": "2.1.7",
     "cross-spawn": "7.1.1"
   },
   "private": true,

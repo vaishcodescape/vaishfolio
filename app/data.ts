@@ -114,7 +114,7 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const TECH_STACK: TechStackCategory[] = [
   {
     category: 'Languages',
-    technologies: ['C', 'C++', 'Java', 'Python', 'JavaScript', 'TypeScript'],
+    technologies: ['C', 'C++', 'Rust', 'Java', 'Python', 'JavaScript', 'TypeScript'],
   },
   {
     category: 'Libraries and Frameworks',

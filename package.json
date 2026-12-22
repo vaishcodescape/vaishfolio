@@ -79,6 +79,7 @@
     "brace-expansion": "2.1.7",
     "browserslist": "4.28.7",
     "cross-spawn": "7.1.1",
+    "js-yaml": "4.3.2",
     "sharp": "^0.35.5",
     "source-map-js": "1.2.2"
   },

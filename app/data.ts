@@ -131,7 +131,7 @@ export const TECH_STACK: TechStackCategory[] = [
   },
   {
     category: 'Databases',
-    technologies: ['PostgreSQL', 'MongoDB', 'Redis', 'Pinecone'],
+    technologies: ['PostgreSQL', 'NoSQL', 'Vector Databases'],
   },
   {
     category: 'Big Data',

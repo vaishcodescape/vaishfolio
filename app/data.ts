@@ -114,45 +114,46 @@ export const SOCIAL_LINKS: SocialLink[] = [
 export const TECH_STACK: TechStackCategory[] = [
   {
     category: 'Languages',
-    technologies: ['C', 'C++', 'Rust', 'Java', 'Python', 'JavaScript', 'TypeScript'],
+    technologies: ['Python', 'Java', 'C/C++', 'Rust', 'TypeScript', 'JavaScript'],
   },
   {
-    category: 'Libraries and Frameworks',
+    category: 'Frameworks & Libraries',
     technologies: [
+      'FastAPI',
+      'LangChain',
       'LangGraph',
       'Deep Agents',
-      'FastAPI',
+      'Model Context Protocol (MCP)',
       'Spring Boot',
-      'React.js',
-      'React Native',
-      'Expo',
+      'GraphQL',
+      'React',
       'Next.js',
+      'React Native (Expo)',
     ],
   },
   {
-    category: 'Databases',
-    technologies: ['PostgreSQL', 'NoSQL', 'Vector Databases'],
+    category: 'Big Data & Databases',
+    technologies: [
+      'Apache Spark (PySpark)',
+      'Airflow',
+      'Kafka',
+      'DuckDB',
+      'DynamoDB',
+      'PostgreSQL',
+      'NoSQL',
+      'Vector Databases',
+    ],
   },
   {
-    category: 'Big Data',
-    technologies: ['Apache Spark', 'Apache Kafka', 'DynamoDB', 'RocksDB'],
-  },
-  {
-    category: 'DevOps & Cloud',
+    category: 'Cloud & DevOps',
     technologies: [
       'AWS',
-      'Vercel',
       'Docker',
-      'Kubernetes',
       'Nginx',
-      'GitHub Actions',
-      'Prometheus',
+      'GitHub Actions (CI/CD)',
       'Grafana',
+      'Prometheus',
     ],
-  },
-  {
-    category: 'Version Control',
-    technologies: ['Git', 'GitHub', 'GitLab'],
   },
 ]
 

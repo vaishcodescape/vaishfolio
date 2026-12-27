@@ -76,6 +76,7 @@
   },
   "name": "portfolio-vaishcodescape",
   "overrides": {
+    "@humanfs/node": "0.16.8",
     "brace-expansion": "2.1.7",
     "browserslist": "4.28.7",
     "cross-spawn": "7.1.1",

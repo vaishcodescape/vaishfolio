@@ -76,7 +76,7 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
   },
   {
     company: 'Datacurve.ai (YC W24)',
-    title: 'Core Code Reviewer & OSS Developer',
+    title: 'Core Code Eval Team & OSS Developer',
     start: 'Jan 2026',
     end: 'Jun 2026',
     link: 'https://datacurve.ai',

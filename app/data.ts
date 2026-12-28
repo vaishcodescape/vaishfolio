@@ -66,7 +66,7 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     title: 'Software Engineer',
     start: 'Sep 2026',
     end: 'Present',
-    link: 'https://www.wundr.fun/',
+    link: 'https://www.wundr.fun/hello',
     id: 'work5',
     tags: ['React Native', 'Expo', 'TypeScript', 'MCP'],
     highlights: [

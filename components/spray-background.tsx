@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import { gsap } from "gsap"
 
 type Point = [x: number, y: number]
 type Spray = {
@@ -11,6 +12,12 @@ type Spray = {
   spread: number
   /** Outline in viewport fractions; may extend past the edges. */
   points: Point[]
+}
+
+type Grain = {
+  x: number
+  y: number
+  color: [r: number, g: number, b: number]
 }
 
 /** CSS pixels per grain of paint. */
@@ -69,71 +76,162 @@ function signedDistance(x: number, y: number, points: Point[]) {
   return inside ? min : -min
 }
 
-function paint(canvas: HTMLCanvasElement) {
-  const width = Math.ceil(window.innerWidth / GRAIN)
-  const height = Math.ceil(window.innerHeight / GRAIN)
-  const context = canvas.getContext("2d")
-  if (!context || !width || !height) return
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+}
 
-  canvas.width = width
-  canvas.height = height
-  const image = context.createImageData(width, height)
+function shuffleGrains(grains: Grain[], seed: number) {
+  const random = createRandom(seed)
+  for (let i = grains.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1))
+    const current = grains[i]
+    grains[i] = grains[j]
+    grains[j] = current
+  }
+}
+
+function buildSprays(width: number, height: number) {
   const random = createRandom(7)
-
-  for (const { color, density, spread, points } of SPRAYS) {
+  return SPRAYS.map(({ color, density, spread, points }, sprayIndex) => {
     const outline = points.map(([x, y]): Point => [x * width, y * height])
     const edge = spread * Math.min(width, height)
+    const grains: Grain[] = []
+
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
         const t = signedDistance(x, y, outline) / edge + 0.5
         if (t <= 0) continue
         const coverage = t >= 1 ? 1 : t * t * (3 - 2 * t)
         if (random() >= coverage * density) continue
-        const i = (y * width + x) * 4
-        image.data[i] = color[0]
-        image.data[i + 1] = color[1]
-        image.data[i + 2] = color[2]
-        image.data[i + 3] = 255
+        grains.push({ x, y, color })
       }
     }
-  }
-  context.putImageData(image, 0, 0)
+
+    // Speckle in across the shard so the paint-in reads as spray, not a growing blob.
+    shuffleGrains(grains, 11 + sprayIndex)
+    return grains
+  })
+}
+
+function drawSprays(
+  context: CanvasRenderingContext2D,
+  sprays: Grain[][],
+  progress: number[],
+  drawn: number[],
+) {
+  sprays.forEach((grains, index) => {
+    const target = Math.floor(grains.length * progress[index])
+    for (let i = drawn[index]; i < target; i++) {
+      const grain = grains[i]
+      context.fillStyle = `rgb(${grain.color[0]} ${grain.color[1]} ${grain.color[2]})`
+      context.fillRect(grain.x, grain.y, 1, 1)
+    }
+    drawn[index] = target
+  })
+}
+
+function sizeCanvas(canvas: HTMLCanvasElement) {
+  const width = Math.ceil(window.innerWidth / GRAIN)
+  const height = Math.ceil(window.innerHeight / GRAIN)
+  canvas.width = width
+  canvas.height = height
+  return { width, height }
 }
 
 /** Spray-painted turquoise and white shards on black, fixed behind the page. */
 export function SprayBackground() {
-  const ref = useRef<HTMLCanvasElement>(null)
+  const canvasRef = useRef<HTMLCanvasElement>(null)
 
   useEffect(() => {
-    const canvas = ref.current
+    const canvas = canvasRef.current
     if (!canvas) return
-    paint(canvas)
+    const context = canvas.getContext("2d")
+    if (!context) return
 
-    let timer: ReturnType<typeof setTimeout>
+    let sprays: Grain[][] = []
+    let drawn: number[] = []
+    let progress: number[] = []
+    let intro: gsap.core.Timeline | null = null
+    let idle: gsap.core.Tween | null = null
+    let resizeTimer: ReturnType<typeof setTimeout>
     let lastWidth = window.innerWidth
     let lastHeight = window.innerHeight
+    const reduceMotion = prefersReducedMotion()
+
+    const paintFrame = () => {
+      context.clearRect(0, 0, canvas.width, canvas.height)
+      drawn = sprays.map(() => 0)
+      drawSprays(context, sprays, progress, drawn)
+    }
+
+    const startIdle = () => {
+      if (reduceMotion) return
+      idle?.kill()
+      gsap.set(canvas, { scale: 1.06, x: 0, y: 0, transformOrigin: "50% 50%" })
+      idle = gsap.to(canvas, {
+        x: 10,
+        y: -8,
+        duration: 9,
+        ease: "sine.inOut",
+        yoyo: true,
+        repeat: -1,
+      })
+    }
+
+    const rebuild = (playIntro: boolean) => {
+      const { width, height } = sizeCanvas(canvas)
+      if (!width || !height) return
+      sprays = buildSprays(width, height)
+      drawn = sprays.map(() => 0)
+      progress = sprays.map(() => (playIntro && !reduceMotion ? 0 : 1))
+      intro?.kill()
+      idle?.kill()
+      paintFrame()
+
+      if (!playIntro || reduceMotion) {
+        startIdle()
+        return
+      }
+
+      intro = gsap.timeline({
+        defaults: { ease: "power2.out" },
+        onUpdate: () => drawSprays(context, sprays, progress, drawn),
+        onComplete: startIdle,
+      })
+      progress.forEach((_, index) => {
+        intro!.to(progress, { [index]: 1, duration: 1.15 }, index * 0.16)
+      })
+    }
+
+    rebuild(true)
+
     const onResize = () => {
-      clearTimeout(timer)
-      timer = setTimeout(() => {
+      clearTimeout(resizeTimer)
+      resizeTimer = setTimeout(() => {
         // Ignore the small height changes from mobile browser toolbars.
         if (window.innerWidth === lastWidth && Math.abs(window.innerHeight - lastHeight) < 120) return
         lastWidth = window.innerWidth
         lastHeight = window.innerHeight
-        paint(canvas)
+        rebuild(false)
       }, 150)
     }
+
     window.addEventListener("resize", onResize)
     return () => {
-      clearTimeout(timer)
+      clearTimeout(resizeTimer)
       window.removeEventListener("resize", onResize)
+      intro?.kill()
+      idle?.kill()
+      gsap.set(canvas, { clearProps: "transform" })
     }
   }, [])
 
   return (
-    <canvas
-      ref={ref}
-      aria-hidden="true"
-      className="pointer-events-none fixed inset-0 -z-10 h-full w-full opacity-40 [image-rendering:pixelated] lg:opacity-100"
-    />
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <canvas
+        ref={canvasRef}
+        className="h-full w-full opacity-40 [image-rendering:pixelated] lg:opacity-100"
+      />
+    </div>
   )
 }

@@ -89,7 +89,7 @@ function Actions() {
 function Hello() {
   return (
     <div className="space-y-6 leading-relaxed">
-      <p className="text-sm text-brand/80">hello</p>
+      <p className="text-sm text-brand/80">Hello There!</p>
       <LocalTime location={LOCATION.label} timeZone={LOCATION.timeZone} />
       <div>
         {WORK_EXPERIENCE.slice(0, 3).map((job) => (

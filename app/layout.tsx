@@ -1,14 +1,12 @@
 import type React from "react"
 import type { Metadata, Viewport } from "next"
-import { Space_Grotesk, Geist_Mono } from "next/font/google"
+import { Bricolage_Grotesque, Geist_Mono } from "next/font/google"
 import "./globals.css"
-import { Header } from "./header"
-import { Footer } from "./footer"
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#0a0a0a",
+  themeColor: "#000000",
 }
 
 export const metadata: Metadata = {
@@ -24,10 +22,9 @@ export const metadata: Metadata = {
     "Software Developer specializing in full-stack development, AI integration, and scalable web applications. Implementing DevOps practices to build scalable and efficient applications.",
 }
 
-const spaceGrotesk = Space_Grotesk({
-  weight: ["400", "500", "700"],
+const bricolage = Bricolage_Grotesque({
   subsets: ["latin"],
-  variable: "--font-space-grotesk",
+  variable: "--font-bricolage",
 })
 
 const geistMono = Geist_Mono({
@@ -42,12 +39,8 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${spaceGrotesk.variable} ${geistMono.variable} font-sans bg-neutral-950 text-zinc-300 antialiased`}>
-        <div className="w-11/12 md:w-4/5 lg:w-3/4 xl:w-3/5 max-w-3xl mx-auto">
-          <Header />
-          {children}
-          <Footer />
-        </div>
+      <body className={`${bricolage.variable} ${geistMono.variable} font-sans antialiased`}>
+        {children}
       </body>
     </html>
   )

@@ -14,7 +14,7 @@
 }
 
 :root {
-  --background: oklch(0.07 0 0);
+  --background: oklch(0 0 0);
   --foreground: oklch(0.82 0 0);
   --card: oklch(0.12 0 0);
   --card-foreground: oklch(0.82 0 0);
@@ -60,7 +60,8 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
-  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --color-brand: #5fd6d0;
+  --font-sans: var(--font-bricolage), system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", "Courier New", monospace;
 }
 
@@ -68,13 +69,16 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    @apply md:text-[118%];
+  }
   body {
-    @apply bg-neutral-950 text-zinc-300 antialiased;
+    @apply bg-black text-foreground antialiased;
   }
 }
 
 .link {
-  @apply text-zinc-300 underline decoration-zinc-600 decoration-2 underline-offset-2 transition-all duration-300 hover:text-zinc-100 hover:decoration-zinc-400;
+  @apply text-brand underline-offset-4 transition-colors hover:text-white hover:underline;
 }
 
 ::-webkit-scrollbar {

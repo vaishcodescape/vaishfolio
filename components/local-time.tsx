@@ -27,7 +27,7 @@ export function LocalTime({ location, timeZone }: LocalTimeProps) {
   }, [timeZone])
 
   return (
-    <p className="flex items-center gap-1.5 text-sm text-zinc-500">
+    <p className="flex items-center gap-1.5 text-foreground/80">
       <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
       <span>{location}</span>
       {time && (

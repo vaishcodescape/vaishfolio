@@ -2,7 +2,6 @@ import type { ReactNode } from "react"
 import Image from "next/image"
 import { ArrowUpRight } from "lucide-react"
 import {
-  ABOUT,
   ACHIEVEMENTS_AND_LEADERSHIP,
   EDUCATION,
   EMAIL,
@@ -65,7 +64,9 @@ function Profile() {
       </div>
       <div className="text-center md:text-left">
         <h1 className="text-2xl font-semibold text-foreground">Aditya Vaish</h1>
-        <p className="text-sm text-brand/80">AI • Full-Stack • OSS</p>
+        <p className="text-sm leading-snug text-brand/80">
+          AI agents • OSS • <span className="whitespace-nowrap">Data Engineering</span>
+        </p>
       </div>
     </>
   )
@@ -92,25 +93,30 @@ function Hello() {
       <p className="text-sm text-brand/80">Hello There!</p>
       <LocalTime location={LOCATION.label} timeZone={LOCATION.timeZone} />
       <div>
-        {WORK_EXPERIENCE.slice(0, 3).map((job) => (
+        {WORK_EXPERIENCE.map((job) => (
           <p key={job.id}>
             <strong className="font-semibold">
               {job.end === "Present" ? "" : "prev-"}
               {job.title}
             </strong>{" "}
-            @ <ExternalLink href={job.link}>{job.company}</ExternalLink>
+            @{" "}
+            {job.via ? (
+              <>
+                <ExternalLink href={job.via.link}>{job.via.name}</ExternalLink> by{" "}
+              </>
+            ) : null}
+            <ExternalLink href={job.link}>{job.company}</ExternalLink>
           </p>
         ))}
       </div>
       <p>
-        I&apos;m passionate about building scalable software and integrating AI/ML with DevOps. I
-        love contributing to open source and tinkering with new technologies.
-      </p>
-      <p>
         curious what I am building? check here{" "}
         <ExternalLink href={GITHUB_URL}>[github]</ExternalLink>
       </p>
-      <p>ICT @ Dhirubhai Ambani University</p>
+      <p>
+        ICT @{" "}
+        <ExternalLink href="https://www.daiict.ac.in/">Dhirubhai Ambani University</ExternalLink>
+      </p>
     </div>
   )
 }
@@ -118,13 +124,7 @@ function Hello() {
 function About() {
   return (
     <>
-      <Heading>about me</Heading>
-      <div className="space-y-3 leading-relaxed">
-        {ABOUT.map((paragraph) => (
-          <p key={paragraph}>{paragraph}</p>
-        ))}
-      </div>
-      <div className="mb-8 mt-8">
+      <div className="mb-8">
         <Heading>education</Heading>
         <Card>
           <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
@@ -224,13 +224,27 @@ function Experience() {
                 {job.start} - {job.end}
               </p>
             </div>
-            <ExternalLink
-              href={job.link}
-              className="inline-flex items-center gap-1 text-sm text-brand transition-colors hover:text-white"
-            >
-              {job.company}
-              <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-            </ExternalLink>
+            <div className="flex flex-wrap items-center gap-1 text-sm text-brand">
+              {job.via ? (
+                <>
+                  <ExternalLink
+                    href={job.via.link}
+                    className="inline-flex items-center gap-1 text-sm text-brand transition-colors hover:text-white"
+                  >
+                    {job.via.name}
+                    <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                  </ExternalLink>
+                  <span>by</span>
+                </>
+              ) : null}
+              <ExternalLink
+                href={job.link}
+                className="inline-flex items-center gap-1 text-sm text-brand transition-colors hover:text-white"
+              >
+                {job.company}
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </ExternalLink>
+            </div>
             <ul className="my-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-foreground/75 marker:text-brand">
               {job.highlights.map((highlight) => (
                 <li key={highlight}>{highlight}</li>

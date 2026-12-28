@@ -16,6 +16,8 @@ type WorkExperience = {
   id: string
   tags: string[]
   highlights: string[]
+  /** Product or platform shown before the company, e.g. Shipd.ai by Datacurve. */
+  via?: { name: string; link: string }
 }
 
 type Education = {
@@ -42,13 +44,6 @@ type TechStackCategory = {
   category: string
   technologies: string[]
 }
-
-export const ABOUT: string[] = [
-  "I'm a software engineer at wundr.fun, where I work on the React Native app and the TypeScript and MCP backend that lets LLMs create interactive experiences.",
-  'Most of what I build sits between AI agents and infrastructure: agents that repair failing CI, review code and evaluate submissions inside isolated Docker sandboxes.',
-  "Before that I built code evaluation infrastructure at Datacurve (YC W24), an OCR pipeline at KwezyHQ and LLM-powered learning features for Superr.ai's Android tablet.",
-  'On campus, I lead the Google Developer Groups (GDG) team at DAU, running workshops for 100+ students. I also presented my work at two IIM Ahmedabad conferences in 2025: machine learning for perishable agricultural commodities at IMRC, and a dyslexia detector app at CTDP.',
-]
 
 export const EDUCATION: Education = {
   school: 'Dhirubhai Ambani University',
@@ -85,6 +80,7 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     start: 'Jan 2026',
     end: 'Jun 2026',
     link: 'https://datacurve.ai',
+    via: { name: 'Shipd.ai', link: 'https://shipd.ai/' },
     id: 'work1',
     tags: ['Python', 'TypeScript', 'Docker', 'LLM Evaluation'],
     highlights: [
@@ -135,30 +131,6 @@ export const PROJECTS: Project[] = [
     link: 'https://github.com/vaishcodescape/shipd-agent',
     id: 'project-5',
     tags: ['Python', 'TypeScript', 'MCP', 'Deep Agents', 'LangGraph', 'Playwright', 'PostgreSQL', 'Pydantic'],
-  },
-  {
-    name: 'data-spear',
-    description:
-      'An autonomous SQL agent for PostgreSQL, in your terminal. It plans, inspects schemas, runs live SQL and verifies its own results, with tiered safety rules that keep destructive statements blocked unless authorized.',
-    link: 'https://github.com/vaishcodescape/data-spear',
-    id: 'project-1',
-    tags: ['Python', 'PostgreSQL', 'Claude', 'Pinecone', 'Docker'],
-  },
-  {
-    name: 'vector-com',
-    description:
-      'A multi-client chat system with a C++ networking core and a Rust terminal UI. Supports rooms, private messages, rate limiting and a live admin dashboard.',
-    link: 'https://github.com/vaishcodescape/vector-com',
-    id: 'project-2',
-    tags: ['C++', 'Rust', 'ratatui', 'Tokio', 'TCP'],
-  },
-  {
-    name: 'pwn-guard',
-    description:
-      'A spam and fraud detection REST API that classifies scam types, extracts threat intelligence and scores risk, with an optional LLM persona that baits scammers.',
-    link: 'https://github.com/vaishcodescape/pwn-guard',
-    id: 'project-3',
-    tags: ['Python', 'FastAPI', 'scikit-learn', 'spaCy', 'Docker'],
   },
 ]
 

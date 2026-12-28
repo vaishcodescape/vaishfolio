@@ -70,8 +70,8 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
     id: 'work5',
     tags: ['React Native', 'Expo', 'TypeScript', 'MCP'],
     highlights: [
-      'Built TypeScript backend pipelines using Claude to automate interactive content generation, then extended them into the wundr MCP server, enabling multiple LLMs to create interactive experiences for users.',
-      'Engineered the cross-platform iOS and Android app in React Native and Expo, integrating 255+ interactive elements via React WebView and resolving performance bottlenecks and release-blocking issues ahead of the App Store launch.',
+      'Built TypeScript backend pipelines using Claude Code to automate interactive content generation, then extended them into the wundr MCP server, enabling multiple LLMs to create interactive experiences for users.',
+      'Engineered the cross-platform iOS and Android app in React Native and Expo, integrating 255+ interactive elements via React WebView and resolving performance bottlenecks and scaling the app up to 600+ users.',
     ],
   },
   {

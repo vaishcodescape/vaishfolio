@@ -118,6 +118,14 @@ export const WORK_EXPERIENCE: WorkExperience[] = [
 
 export const PROJECTS: Project[] = [
   {
+    name: 'aura',
+    description:
+      'An AI-enriched Progressive Web App for Dhirubhai Ambani University. I built a distributed GPU cluster combining NVIDIA 5090 and 4090 GPUs for the AI agent infrastructure, incorporated load balancers, and configured Prometheus and Grafana dashboards. Custom MCP servers connected student tools such as Google Classroom and attendance apps. The app was used by 100+ users.',
+    link: 'https://github.com/Aura-DAU/aura',
+    id: 'project-6',
+    tags: ['Python', 'Next.js', 'MCP', 'GPU Cluster', 'NVIDIA', 'vLLM', 'LangGraph', 'FastAPI', 'Prometheus', 'Grafana'],
+  },
+  {
     name: 'adamant',
     description:
       'A self-healing GitHub App that diagnoses failing CI/CD checks and deployments, patches them and verifies the fix in a network-isolated Docker sandbox. It also scans dependencies against the OSV database and opens pull requests for vulnerabilities and performance hot spots.',
